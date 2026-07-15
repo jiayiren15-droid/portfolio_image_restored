@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My Portfolio · Nplus1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Homemade+Apple&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Long+Cang&text=%E5%AE%81%E9%9D%99%E7%BB%BF%E8%80%81%E5%A4%B4%E5%B0%8F%E6%88%91%E5%8D%81%E5%B2%81%E4%BD%86%E4%BE%9D%E7%84%B6%E4%BC%9A%E5%8F%AB%E4%BB%96%E5%93%A5%E7%9A%84%E9%87%91%E4%B8%BB%E8%AE%AD%E3%80%8A%E8%BF%9B%E5%87%BB%E5%B7%A8%E4%BA%BA%E3%80%8B%E8%89%BE%E4%BC%A6%C2%B7%E8%80%B6%E6%A0%BC%E5%B0%94%E7%94%A8%E5%81%9A%E8%A7%86%E8%A7%89%E4%B8%8E%E9%A2%91%E4%BA%BA%E5%96%9C%E6%AC%A2%E6%B5%B7%E3%80%81%E7%8B%97%E5%92%8C%E5%AE%89%E8%89%B2%E3%80%82%E6%AC%A2%E8%BF%8E%E6%9D%A5%E8%81%8A%EF%BC%8C%E4%B8%80%E4%B8%AA&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F2;
+    --ink:#161616;
+    --gray:#A3A09A;
+    --gray-d:#7c7973;
+    --line:#E9E4DA;
+    --pink:#F2DEDE;
+    --blue:#DCE7EE;
+    --tw:'Special Elite', 'Courier Prime', monospace;
+    --mono:'Courier Prime', ui-monospace, monospace;
+    --sig:'Homemade Apple', cursive;
+    --hand:'Long Cang', 'Homemade Apple', cursive;
+    --cn:'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--mono);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* 纸张微噪点 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(0,0,0,.028) 1px, transparent 1px);
+    background-size:5px 5px;
+  }
+  .wrap{max-width:560px;margin:0 auto;position:relative;z-index:1}
+
+  /* ---------- 顶部导航 ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(250,248,242,.88);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{
+    max-width:560px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:8px 16px;
+  }
+  .clef{font-family:serif;font-size:22px;line-height:1;user-select:none}
+  nav{display:flex;gap:20px}
+  nav a{
+    text-decoration:none;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+  }
+  nav a .en{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em}
+  nav a .cn{font-family:var(--cn);font-size:8.5px;color:var(--gray);letter-spacing:.3em;font-weight:300}
+  nav a:active .en{color:var(--gray-d)}
+  .clockbox{display:flex;flex-direction:column;align-items:center;gap:1px}
+  .clockbox svg{display:block}
+  .clockbox .date{font-size:7.5px;letter-spacing:.12em;color:var(--gray)}
+
+  /* ---------- 首屏拼贴板 ---------- */
+  #home{padding:64px 14px 8px}
+  .board{position:relative;height:clamp(470px,124vw,640px)}
+  .board .ph{position:absolute;display:block}
+  .ph img{width:100%;height:auto;display:block}
+  .shadow{box-shadow:0 13px 30px rgba(37,31,22,.14),0 3px 8px rgba(37,31,22,.09)}
+  .tape{position:relative}
+  .tape::after{
+    content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2deg);
+    width:56px;height:18px;background:rgba(242,222,222,.65);
+    box-shadow:0 1px 2px rgba(0,0,0,.06);
+  }
+  .tape.tape-blue::after{background:rgba(220,231,238,.7);transform:translateX(-50%) rotate(3deg)}
+  .polaroid{background:#fff;border:1px solid #F0ECE3;padding:6px 6px 20px}
+  /* 首屏各元素 —— 三段式：上（粉笔字+小狗）/ 中（主图涂鸦，两侧铁塔海浪）/ 下（斗兽场+铭牌） */
+  .ph-chalk     {left:0;    top:2%;  width:42%; transform:rotate(-3deg);   z-index:1}
+  .ph-dog       {right:3%;  top:1%;  width:27%; transform:rotate(3.5deg);  z-index:2}
+  .ph-eiffel    {left:0;    top:28%; width:26%; transform:rotate(-2deg);   z-index:1}
+  .ph-sea       {right:0;   top:29%; width:28%; transform:rotate(2deg);    z-index:1}
+  .ph-street    {left:27%;  top:22%; width:46%; transform:rotate(.8deg);   z-index:3}
+  .ph-colosseum {left:1%;   top:66%; width:38%; transform:rotate(-2deg);   z-index:2}
+  .ph-cortis    {right:1%;  top:68%; width:43%; transform:rotate(-2.2deg); z-index:4;
+                 background:#fff;border:1px solid #E8E3D9;padding:7px}
+  .sig-title{
+    position:absolute;right:5%;bottom:2%;z-index:5;
+    font-family:var(--sig);font-size:clamp(22px,6.4vw,30px);
+    transform:rotate(-5deg);white-space:nowrap;
+  }
+  .star{position:absolute;font-family:var(--tw);color:var(--ink);user-select:none;line-height:1;z-index:6}
+  .st1{left:48%; top:6%;  font-size:20px; transform:rotate(12deg)}
+  .st2{left:5%;  top:21%; font-size:15px; transform:rotate(-8deg); color:var(--gray)}
+  .st3{right:10%;top:66%; font-size:20px; transform:rotate(20deg)}
+  .st4{left:13%; top:64%; font-size:14px; color:var(--gray)}
+  .hero-note{
+    margin:10px 6px 0;font-size:9px;color:var(--gray);letter-spacing:.22em;
+  }
+
+  /* 浮动动画 */
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+  @keyframes bob2{0%,100%{translate:0 0}50%{translate:0 -3px}}
+  .float1{animation:bob 7s ease-in-out infinite}
+  .float2{animation:bob2 9s ease-in-out 1.2s infinite}
+
+  /* ---------- 滚动淡入 ---------- */
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+  .fade.in{opacity:1;transform:none}
+
+  /* ---------- WORKS ---------- */
+  section{scroll-margin-top:58px}
+  #works{padding:44px 20px 8px}
+  .work-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+  .work-head{flex:0 0 31%;padding-top:8px}
+  .work-head h2{
+    font-family:var(--mono);font-weight:700;font-size:14px;line-height:1.45;
+    letter-spacing:.12em;
+  }
+  .work-head .cn{
+    display:block;margin-top:6px;font-family:var(--cn);font-weight:300;
+    font-size:10px;color:var(--gray);letter-spacing:.25em;
+  }
+  .work-head .idx{font-size:9px;color:var(--gray);letter-spacing:.2em;display:block;margin-bottom:6px}
+  .thumbs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px 13px}
+  .card{
+    background:#fff;border:1px solid #F0ECE3;padding:5px 5px 17px;
+    box-shadow:0 6px 16px rgba(40,34,24,.10);
+    position:relative;
+  }
+  .card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:saturate(.92)}
+  .blank{width:100%;aspect-ratio:3/4;background:#F5E7E7;position:relative}
+  .blank.b{background:#E4ECF1}
+  .blank::after{
+    content:"*";position:absolute;inset:0;display:grid;place-items:center;
+    font-family:var(--tw);font-size:22px;color:rgba(22,22,22,.14);
+  }
+  .card .cap{
+    position:absolute;left:7px;bottom:3px;font-size:8.5px;color:var(--gray);letter-spacing:.14em;
+  }
+  .card:nth-child(odd){transform:rotate(-1.6deg)}
+  .card:nth-child(even){transform:rotate(1.4deg) translateY(8px)}
+  .thumbs.one{grid-template-columns:1fr}
+
+  /* 海报画廊 —— 编辑式交错排版 */
+  .pcard{
+    background:#fff;border:1px solid #F0ECE3;padding:5px 5px 18px;
+    box-shadow:0 8px 20px rgba(40,34,24,.12);position:relative;
+  }
+  .pcard img{width:100%;display:block;filter:saturate(.96)}
+  .pcard .cap{position:absolute;left:7px;bottom:4px;font-size:8.5px;color:var(--gray);letter-spacing:.14em}
+  .g-note{
+    margin-top:22px;text-align:right;
+    font-family:var(--mono);font-size:8.5px;color:var(--gray);letter-spacing:.3em;
+  }
+  .g-row{display:flex;gap:4%;align-items:flex-start;margin-top:16px}
+  .g1{width:56%;transform:rotate(-1.5deg)}
+  .g2{width:40%;transform:rotate(1.2deg) translateY(28px)}
+  .g3{width:44%;transform:rotate(1.5deg);margin-top:14px}
+  .g4{width:52%;transform:rotate(-1deg)}
+
+  /* 视频卡片 —— 保持原比例，上 / 中 / 下错落排版 */
+  .video-work{display:block;position:relative;margin-top:10px}
+  .video-work .work-head{
+    width:30%;padding-top:8px;margin-bottom:-54px;position:relative;z-index:6;
+  }
+  .video-stack{width:100%;display:flex;flex-direction:column;gap:0;padding-top:3px}
+  .vcard{
+    position:relative;background:#fff;border:1px solid #EEE8DE;
+    padding:6px 6px 8px;cursor:pointer;
+    box-shadow:0 10px 24px rgba(40,34,24,.13),0 2px 6px rgba(40,34,24,.08);
+    transition:transform .35s ease,box-shadow .35s ease;
+    outline:none;
+  }
+  .vcard::before{
+    content:"";position:absolute;top:-9px;width:52px;height:18px;z-index:3;
+    background:rgba(220,231,238,.78);box-shadow:0 1px 2px rgba(0,0,0,.06);
+    pointer-events:none;
+  }
+  .vcard:hover{box-shadow:0 15px 32px rgba(40,34,24,.17),0 3px 8px rgba(40,34,24,.09)}
+  .vcard:focus-visible{box-shadow:0 0 0 3px rgba(124,121,115,.28),0 15px 32px rgba(40,34,24,.16)}
+  .vcard video{width:100%;height:auto;display:block;background:#111}
+  .v-top{width:73%;align-self:flex-end;margin-right:1%;transform:rotate(1deg)}
+  .v-top::before{right:14%;transform:rotate(3deg)}
+  .v-mid{width:94%;align-self:flex-start;margin-top:42px;transform:rotate(-1.15deg)}
+  .v-mid::before{left:18%;background:rgba(242,222,222,.8);transform:rotate(-2deg)}
+  .v-bottom{width:80%;align-self:flex-end;margin-top:40px;margin-right:2%;transform:rotate(.65deg)}
+  .v-bottom::before{right:25%;transform:rotate(2deg)}
+  .vplay{
+    position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);
+    width:48px;height:48px;border-radius:50%;
+    background:rgba(250,248,242,.9);box-shadow:0 2px 10px rgba(0,0,0,.22);
+    display:grid;place-items:center;
+    pointer-events:none;transition:opacity .35s,transform .35s;
+  }
+  .vplay::after{
+    content:"";display:block;margin-left:4px;
+    width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;
+    border-left:11px solid var(--ink);
+  }
+  .vcard.playing .vplay{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+  .vseek{
+    --progress:0%;appearance:none;-webkit-appearance:none;display:block;
+    width:100%;height:16px;margin:2px 0 -2px;background:transparent;cursor:pointer;
+  }
+  .vseek::-webkit-slider-runnable-track{
+    height:3px;border-radius:3px;
+    background:linear-gradient(to right,var(--ink) 0 var(--progress),var(--line) var(--progress) 100%);
+  }
+  .vseek::-webkit-slider-thumb{
+    -webkit-appearance:none;width:11px;height:11px;margin-top:-4px;border:0;border-radius:50%;
+    background:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.2);
+  }
+  .vseek::-moz-range-track{height:3px;border-radius:3px;background:var(--line)}
+  .vseek::-moz-range-progress{height:3px;border-radius:3px;background:var(--ink)}
+  .vseek::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--ink)}
+  .vseek:focus-visible{outline:1px dashed var(--gray-d);outline-offset:2px}
+  .vmeta{
+    display:flex;justify-content:space-between;gap:12px;padding:7px 2px 0;
+    font-size:8px;color:var(--gray);letter-spacing:.12em;line-height:1.35;
+  }
+  .vstate{white-space:nowrap;color:var(--gray-d)}
+
+  /* 超大分隔词 */
+  .divider{
+    padding:52px 10px;text-align:center;overflow:hidden;
+  }
+  .divider .word{
+    font-family:var(--tw);
+    font-size:clamp(44px,15vw,88px);
+    letter-spacing:-.01em;line-height:1;
+    transform:rotate(-2deg);display:inline-block;
+    white-space:nowrap;
+  }
+  .divider .word .ast{font-size:.42em;vertical-align:.42em;margin:0 .28em}
+  .divider .sub{margin-top:10px;font-size:8.5px;color:var(--gray);letter-spacing:.4em}
+  .mini-div{padding:30px 0;text-align:center;font-family:var(--tw);font-size:15px;letter-spacing:1.2em;color:var(--ink)}
+
+  /* ---------- ABOUT ---------- */
+  #about{padding:36px 18px 30px}
+  .about-card{
+    background:#fff;border:1px solid #EDE8DE;
+    box-shadow:0 12px 30px rgba(40,34,24,.12);
+    transform:rotate(-.8deg);
+    padding:34px 22px 26px;position:relative;
+  }
+  .about-card::before{ /* 顶部胶带 */
+    content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
+    width:92px;height:22px;background:rgba(220,231,238,.72);
+    box-shadow:0 1px 3px rgba(0,0,0,.07);
+  }
+  .about-top{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+  .idphoto{
+    flex:0 0 96px;background:#fff;border:1px solid #F0ECE3;padding:5px 5px 14px;
+    transform:rotate(3deg);box-shadow:0 5px 14px rgba(40,34,24,.14);position:relative;
+  }
+  .idphoto::after{
+    content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(4deg);
+    width:40px;height:14px;background:rgba(242,222,222,.7);
+  }
+  .idphoto img{width:100%;display:block;background:var(--paper)}
+  .about-intro h2{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.16em}
+  .about-intro .cn{font-family:var(--cn);font-weight:300;font-size:10px;color:var(--gray);letter-spacing:.3em;display:block;margin-top:4px}
+  .about-intro .name{
+    font-family:var(--sig);font-size:24px;margin-top:12px;transform:rotate(-2deg);display:inline-block;
+  }
+  .field{padding:11px 0;border-bottom:1px dashed var(--line)}
+  .field:last-of-type{border-bottom:none}
+  .field .label{
+    font-family:var(--cn);font-size:10px;color:var(--gray);letter-spacing:.18em;font-weight:300;
+  }
+  .field .label::before{content:"* ";font-family:var(--tw);color:var(--ink)}
+  .field .value{
+    font-family:var(--hand);font-size:21px;line-height:1.55;margin-top:5px;letter-spacing:.03em;
+  }
+  .field .value .lat{font-family:'Caveat',cursive;font-weight:600;font-size:.95em;letter-spacing:.02em}
+  .field .value .emoji{font-size:26px;font-family:var(--cn)}
+  .card-foot{
+    margin-top:18px;text-align:right;font-family:var(--tw);font-size:11px;color:var(--gray);
+    letter-spacing:.3em;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:34px 0 46px;text-align:center}
+  footer .cr{margin-top:12px;font-size:8.5px;color:var(--gray);letter-spacing:.22em}
+
+  /* 大屏时给页面一点“纸”的边界感 */
+  @media (min-width:620px){
+    .wrap, .bar{max-width:560px}
+    body{background:#F3F0E9}
+    .wrap{background:var(--paper);box-shadow:0 0 40px rgba(40,34,24,.08);min-height:100vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .float1,.float2{animation:none}
+    .fade{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <span class="clef" aria-hidden="true">&#119070;</span>
+    <nav>
+      <a href="#home"><span class="en">HOME</span><span class="cn">主页</span></a>
+      <a href="#works"><span class="en">WORKS</span><span class="cn">作品集</span></a>
+      <a href="#about"><span class="en">ABOUT ME</span><span class="cn">关于我</span></a>
+    </nav>
+    <div class="clockbox" aria-hidden="true">
+      <svg id="clock" width="24" height="24" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10.5" fill="none" stroke="#161616" stroke-width="1"/>
+        <line id="hh" x1="12" y1="12" x2="12" y2="7.4" stroke="#161616" stroke-width="1.4" stroke-linecap="round"/>
+        <line id="mh" x1="12" y1="12" x2="12" y2="4.6" stroke="#161616" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="0.9" fill="#161616"/>
+      </svg>
+      <span class="date" id="date">----/--/--</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section id="home">
+    <div class="board">
+      <span class="star st2" aria-hidden="true">*</span>
+      <figure class="ph ph-chalk tape shadow"><img src="assets/chalk.jpg" alt="石板上的粉笔字：世界和平"></figure>
+      <figure class="ph ph-dog polaroid shadow float2"><img src="assets/dog.jpg" alt="探出车窗的小狗"></figure>
+      <figure class="ph ph-eiffel shadow"><img src="assets/eiffel.jpg" alt="夜色中的埃菲尔铁塔"></figure>
+      <figure class="ph ph-sea shadow"><img src="assets/sea.jpg" alt="海浪与灯塔"></figure>
+      <figure class="ph ph-street shadow float1"><img src="assets/street.png" alt="街头涂鸦与帆布鞋"></figure>
+      <figure class="ph ph-colosseum shadow"><img src="assets/colosseum.jpg" alt="夜晚的罗马斗兽场"></figure>
+      <figure class="ph ph-cortis shadow"><img src="assets/cortis.jpg" alt="CORTIS 应援毛巾"></figure>
+      <span class="star st1" aria-hidden="true">*</span>
+      <span class="star st3" aria-hidden="true">*</span>
+      <span class="star st4" aria-hidden="true">*</span>
+      <div class="sig-title">My Portfolio</div>
+    </div>
+    <p class="hero-note">* COLLAGE / ART ZINE &nbsp;&mdash;&nbsp; 2026</p>
+  </section>
+
+  <!-- ============ WORKS ============ -->
+  <section id="works">
+    <div class="work-row fade">
+      <div class="work-head">
+        <span class="idx">W_01</span>
+        <h2>AI<br>VISUAL<br>DESIGN</h2>
+        <span class="cn">AI视觉设计</span>
+      </div>
+      <div class="thumbs one">
+        <figure class="pcard" style="transform:rotate(1deg)"><img src="assets/poster-01.jpg" alt="CORTIS 橙色文字排版海报"><figcaption class="cap">poster_01 *</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="g-note fade">* SELECTED POSTERS &mdash; 2026</div>
+
+    <div class="g-row fade">
+      <figure class="pcard g1"><img src="assets/poster-02.png" alt="黑白撕页杂志封面海报"><figcaption class="cap">poster_02 *</figcaption></figure>
+      <figure class="pcard g2"><img src="assets/poster-03.jpg" alt="蓝底塑料袋大脑海报"><figcaption class="cap">poster_03 *</figcaption></figure>
+    </div>
+
+    <div class="g-row fade">
+      <figure class="pcard g3"><img src="assets/poster-04.jpg" alt="暗红色炭笔人影海报"><figcaption class="cap">poster_04 *</figcaption></figure>
+      <figure class="pcard g4"><img src="assets/poster-05.jpg" alt="手绘小狗插画"><figcaption class="cap">poster_05 *</figcaption></figure>
+    </div>
+
+    <div class="divider fade">
+      <span class="word"><span class="ast">*</span>Nplus1<span class="ast">*</span></span>
+      <div class="sub">KEEP MAKING THINGS</div>
+    </div>
+
+    <div class="work-row video-work fade">
+      <div class="work-head">
+        <span class="idx">W_02</span>
+        <h2>AI<br>VIDEO<br>PRODUCTION</h2>
+        <span class="cn">AI视频</span>
+      </div>
+      <div class="video-stack">
+        <figure class="vcard v-top" role="button" tabindex="0" aria-label="播放或暂停视频 1" aria-pressed="false">
+          <video preload="metadata" playsinline src="videos/video-01.mp4"></video>
+          <span class="vplay" aria-hidden="true"></span>
+          <input class="vseek" type="range" min="0" max="100" step="0.1" value="0" aria-label="视频 1 播放进度">
+          <figcaption class="vmeta"><span>FILM_01 · 801 RAW</span><span class="vstate">CLICK TO PLAY</span></figcaption>
+        </figure>
+        <figure class="vcard v-mid" role="button" tabindex="0" aria-label="播放或暂停视频 2" aria-pressed="false">
+          <video preload="metadata" playsinline src="videos/video-02.mp4"></video>
+          <span class="vplay" aria-hidden="true"></span>
+          <input class="vseek" type="range" min="0" max="100" step="0.1" value="0" aria-label="视频 2 播放进度">
+          <figcaption class="vmeta"><span>FILM_02</span><span class="vstate">CLICK TO PLAY</span></figcaption>
+        </figure>
+        <figure class="vcard v-bottom" role="button" tabindex="0" aria-label="播放或暂停视频 3" aria-pressed="false">
+          <video preload="metadata" playsinline src="videos/video-03.mp4"></video>
+          <span class="vplay" aria-hidden="true"></span>
+          <input class="vseek" type="range" min="0" max="100" step="0.1" value="0" aria-label="视频 3 播放进度">
+          <figcaption class="vmeta"><span>FILM_03 · NEW CUT</span><span class="vstate">CLICK TO PLAY</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="mini-div fade" aria-hidden="true">* * *</div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="about-card fade">
+      <div class="about-top">
+        <div class="idphoto"><img src="assets/about-me.jpg" alt="坐在长椅上的我"></div>
+        <div class="about-intro">
+          <h2>ABOUT ME</h2>
+          <span class="cn">关于我</span>
+          <span class="name">Nplus1</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label">我的年检日期</div>
+        <div class="value"><span class="lat">12/26</span></div>
+      </div>
+
+      <div class="field">
+        <div class="label">我的人设标签</div>
+        <div class="value"><span class="lat">INFJ</span> ，宁静绿老头</div>
+      </div>
+
+      <div class="field">
+        <div class="label">可以代表我日常状态的 EMOJI</div>
+        <div class="value"><span class="emoji">&#129317;</span></div>
+      </div>
+
+      <div class="card-foot">* SIGNED &mdash; 2026 *</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="cr">&copy; 2026 NPLUS1 &nbsp;*&nbsp; MADE WITH PAPER &amp; GLUE</div>
+  </footer>
+
+</div>
+
+<script>
+  // 极简时钟 + 日期
+  (function(){
+    var hh=document.getElementById('hh'), mh=document.getElementById('mh'), d=document.getElementById('date');
+    function tick(){
+      var n=new Date();
+      var ha=(n.getHours()%12)*30 + n.getMinutes()*0.5;
+      var ma=n.getMinutes()*6;
+      hh.setAttribute('transform','rotate('+ha+' 12 12)');
+      mh.setAttribute('transform','rotate('+ma+' 12 12)');
+      d.textContent=n.getFullYear()+'/'+String(n.getMonth()+1).padStart(2,'0')+'/'+String(n.getDate()).padStart(2,'0');
+    }
+    tick(); setInterval(tick,30000);
+  })();
+  // 滚动淡入
+  (function(){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:0.12});
+    document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+  })();
+  // 视频卡片：点击或键盘播放 / 暂停，同时只播放一个视频
+  (function(){
+    var cards=Array.prototype.slice.call(document.querySelectorAll('.vcard'));
+    function sync(card,playing){
+      card.classList.toggle('playing',playing);
+      card.setAttribute('aria-pressed',playing?'true':'false');
+      var state=card.querySelector('.vstate');
+      if(state) state.textContent=playing?'CLICK TO PAUSE':'CLICK TO PLAY';
+    }
+    function pauseOthers(active){
+      cards.forEach(function(card){
+        if(card!==active){
+          var other=card.querySelector('video');
+          if(other&&!other.paused) other.pause();
+        }
+      });
+    }
+    function toggle(card){
+      var video=card.querySelector('video');
+      if(!video) return;
+      if(video.paused){
+        pauseOthers(card);
+        var started=video.play();
+        if(started&&started.catch) started.catch(function(){ sync(card,false); });
+      }else{
+        video.pause();
+      }
+    }
+    cards.forEach(function(card){
+      var video=card.querySelector('video');
+      var seek=card.querySelector('.vseek');
+      function updateSeek(){
+        var progress=video.duration?Math.min(100,(video.currentTime/video.duration)*100):0;
+        seek.value=progress;
+        seek.style.setProperty('--progress',progress+'%');
+      }
+      card.addEventListener('click',function(){ toggle(card); });
+      card.addEventListener('keydown',function(event){
+        if(event.key==='Enter'||event.key===' '){ event.preventDefault(); toggle(card); }
+      });
+      video.addEventListener('play',function(){ sync(card,true); });
+      video.addEventListener('pause',function(){ sync(card,false); });
+      video.addEventListener('timeupdate',updateSeek);
+      video.addEventListener('loadedmetadata',updateSeek);
+      video.addEventListener('durationchange',updateSeek);
+      video.addEventListener('ended',function(){ sync(card,false); updateSeek(); });
+      seek.addEventListener('click',function(event){ event.stopPropagation(); });
+      seek.addEventListener('pointerdown',function(event){ event.stopPropagation(); });
+      seek.addEventListener('keydown',function(event){ event.stopPropagation(); });
+      seek.addEventListener('input',function(event){
+        event.stopPropagation();
+        if(video.duration) video.currentTime=(Number(seek.value)/100)*video.duration;
+        updateSeek();
+      });
+    });
+  })();
+</script>
+</body>
+</html>
