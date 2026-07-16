@@ -6,8 +6,8 @@
 <title>My Portfolio · Nplus1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Homemade+Apple&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Long+Cang&text=%E5%AE%81%E9%9D%99%E7%BB%BF%E8%80%81%E5%A4%B4%E5%B0%8F%E6%88%91%E5%8D%81%E5%B2%81%E4%BD%86%E4%BE%9D%E7%84%B6%E4%BC%9A%E5%8F%AB%E4%BB%96%E5%93%A5%E7%9A%84%E9%87%91%E4%B8%BB%E8%AE%AD%E3%80%8A%E8%BF%9B%E5%87%BB%E5%B7%A8%E4%BA%BA%E3%80%8B%E8%89%BE%E4%BC%A6%C2%B7%E8%80%B6%E6%A0%BC%E5%B0%94%E7%94%A8%E5%81%9A%E8%A7%86%E8%A7%89%E4%B8%8E%E9%A2%91%E4%BA%BA%E5%96%9C%E6%AC%A2%E6%B5%B7%E3%80%81%E7%8B%97%E5%92%8C%E5%AE%89%E8%89%B2%E3%80%82%E6%AC%A2%E8%BF%8E%E6%9D%A5%E8%81%8A%EF%BC%8C%E4%B8%80%E4%B8%AA&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Homemade+Apple&family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Long+Cang&text=%E5%AE%81%E9%9D%99%E7%BB%BF%E8%80%81%E5%A4%B4%E5%B0%8F%E6%88%91%E5%8D%81%E5%B2%81%E4%BD%86%E4%BE%9D%E7%84%B6%E4%BC%9A%E5%8F%AB%E4%BB%96%E5%93%A5%E7%9A%84%E9%87%91%E4%B8%BB%E8%AE%AD%E3%80%8A%E8%BF%9B%E5%87%BB%E5%B7%A8%E4%BA%BA%E3%80%8B%E8%89%BE%E4%BC%A6%C2%B7%E8%80%B6%E6%A0%BC%E5%B0%94%E7%94%A8%E5%81%9A%E8%A7%86%E8%A7%89%E4%B8%8E%E9%A2%91%E4%BA%BA%E5%96%9C%E6%AC%A2%E6%B5%B7%E3%80%81%E7%8B%97%E5%92%8C%E5%AE%89%E8%89%B2%E3%80%82%E6%AC%A2%E8%BF%8E%E6%9D%A5%E8%81%8A%EF%BC%8C%E4%B8%80%E4%B8%AA&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root{
     --paper:#FAF8F2;
@@ -183,7 +183,7 @@
   }
   .vcard:hover{box-shadow:0 15px 32px rgba(40,34,24,.17),0 3px 8px rgba(40,34,24,.09)}
   .vcard:focus-visible{box-shadow:0 0 0 3px rgba(124,121,115,.28),0 15px 32px rgba(40,34,24,.16)}
-  .vcard video{width:100%;height:auto;display:block;background:#111}
+  .vcard video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;background:#111}
   .v-top{width:73%;align-self:flex-end;margin-right:1%;transform:rotate(1deg)}
   .v-top::before{right:14%;transform:rotate(3deg)}
   .v-mid{width:94%;align-self:flex-start;margin-top:42px;transform:rotate(-1.15deg)}
@@ -224,6 +224,59 @@
     font-size:8px;color:var(--gray);letter-spacing:.12em;line-height:1.35;
   }
   .vstate{white-space:nowrap;color:var(--gray-d)}
+
+  /* AI 手办 —— 两张竖图横向并排，保留原始比例 */
+  .collectible-work{display:block;position:relative;margin-top:76px;padding-top:8px}
+  .collectible-work .work-head{
+    width:42%;position:relative;z-index:7;padding-top:2px;margin-bottom:18px;
+  }
+  .collectible-stage{
+    position:relative;display:grid;grid-template-columns:1fr 1fr;
+    gap:14px;align-items:start;padding:42px 3px 52px;
+  }
+  .collectible-stage::before{
+    content:"";position:absolute;left:2%;right:2%;top:26px;height:1px;
+    background:var(--line);transform:rotate(-1deg);
+  }
+  .collectible-note{
+    position:absolute;right:1%;top:3px;font-size:8px;color:var(--gray);
+    letter-spacing:.26em;transform:rotate(1deg);
+  }
+  .collectible-mark{
+    position:absolute;left:49%;top:18px;font-family:var(--tw);font-size:20px;
+    color:var(--ink);transform:rotate(-12deg);z-index:8;
+  }
+  .collectible-card{
+    position:relative;background:#fff;border:1px solid #EEE8DE;
+    padding:7px 7px 23px;
+    box-shadow:0 12px 28px rgba(40,34,24,.14),0 3px 8px rgba(40,34,24,.08);
+  }
+  .collectible-card::before{
+    content:"";position:absolute;top:-10px;width:56px;height:19px;z-index:3;
+    background:rgba(220,231,238,.76);box-shadow:0 1px 2px rgba(0,0,0,.06);
+  }
+  .collectible-card img{display:block;width:100%;height:auto;filter:saturate(.94) contrast(1.01)}
+  .collectible-card figcaption{
+    position:absolute;left:9px;right:9px;bottom:6px;
+    display:flex;justify-content:space-between;gap:5px;
+    font-size:6.7px;color:var(--gray);letter-spacing:.08em;line-height:1.3;
+  }
+  .collectible-card figcaption span:last-child{color:var(--gray-d);white-space:nowrap}
+  .collectible-main{
+    width:auto;margin:0;transform:rotate(-.8deg);z-index:2;
+  }
+  .collectible-main::before{right:18%;transform:rotate(3deg)}
+  .collectible-secondary{
+    width:auto;margin:34px 0 0;transform:rotate(1deg);z-index:4;
+  }
+  .collectible-secondary::before{
+    left:19%;background:rgba(242,222,222,.8);transform:rotate(-3deg);
+  }
+  .collectible-sidecopy{
+    position:absolute;right:3px;bottom:13px;
+    font-size:7.5px;color:var(--gray);
+    letter-spacing:.34em;z-index:5;
+  }
 
   /* 超大分隔词 */
   .divider{
@@ -299,9 +352,220 @@
     .float1,.float2{animation:none}
     .fade{opacity:1;transform:none;transition:none}
   }
+
+
+  /* ===== FORMAL MOTION SYSTEM V2 ===== */
+  body:not(.motion-on) .motion-rail{opacity:0;pointer-events:none}
+  .motion-rail::before{
+    content:"";position:absolute;top:4px;bottom:4px;left:50%;width:1px;
+    background:var(--line);transform:translateX(-50%);z-index:-1;
+  }
+  .motion-rail span{
+    width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+    background:var(--paper);border:1px solid var(--line);color:var(--gray);
+    font-size:6.5px;transition:background .3s,color .3s,transform .3s,border-color .3s;
+  }
+  .motion-rail span.active{
+    color:var(--paper);background:var(--ink);border-color:var(--ink);transform:scale(1.12);
+  }
+
+  body.motion-on .float1,body.motion-on .float2{animation:none}
+  body.motion-on .board .ph,
+  body.motion-on .board .star,
+  body.motion-on .sig-title{
+    translate:0 var(--py,0px);will-change:translate;
+    animation:paper-focus .78s cubic-bezier(.2,.8,.2,1) backwards;
+  }
+  body.motion-on .ph-dog{animation-delay:.06s}
+  body.motion-on .ph-street{animation-delay:.13s}
+  body.motion-on .ph-eiffel,body.motion-on .ph-sea{animation-delay:.2s}
+  body.motion-on .ph-colosseum,body.motion-on .ph-cortis{animation-delay:.28s}
+  body.motion-on .sig-title{animation-delay:.38s}
+  @keyframes paper-focus{
+    from{opacity:0;scale:.965;filter:blur(5px)}
+    to{opacity:1;scale:1;filter:blur(0)}
+  }
+
+  body.motion-on .fade{
+    opacity:0;translate:0 28px;filter:blur(3px);
+    transition:opacity .78s cubic-bezier(.2,.75,.25,1),
+               translate .9s cubic-bezier(.2,.75,.25,1),filter .7s ease;
+  }
+  body.motion-on .fade.in{opacity:1;translate:0 0;filter:blur(0)}
+
+  body.motion-on .work-row.fade .work-head>*{
+    opacity:0;translate:-11px 0;
+    transition:opacity .55s ease,translate .7s cubic-bezier(.2,.75,.25,1);
+  }
+  body.motion-on .work-row.fade.in .work-head>*{opacity:1;translate:0 0}
+  body.motion-on .work-row.fade.in .work-head .idx{transition-delay:.08s}
+  body.motion-on .work-row.fade.in .work-head h2{transition-delay:.16s}
+  body.motion-on .work-row.fade.in .work-head .cn{transition-delay:.24s}
+
+  body.motion-on .g-row.fade .pcard,
+  body.motion-on .work-row.fade .pcard,
+  body.motion-on .collectible-work.fade .collectible-card{
+    opacity:0;translate:0 20px;scale:.985;
+    transition:opacity .58s ease,translate .72s cubic-bezier(.2,.75,.25,1),
+               scale .72s ease,box-shadow .35s ease;
+  }
+  body.motion-on .g-row.fade.in .pcard,
+  body.motion-on .work-row.fade.in .pcard,
+  body.motion-on .collectible-work.fade.in .collectible-card{
+    opacity:1;translate:0 0;scale:1;
+  }
+  body.motion-on .g-row.fade.in .pcard:nth-child(2),
+  body.motion-on .collectible-work.fade.in .collectible-secondary{transition-delay:.12s}
+
+  body.motion-on .divider .word{translate:var(--dx,0px) 0;will-change:translate}
+  body.motion-on .divider .ast{display:inline-block;translate:calc(var(--dx,0px) * -.45) 0}
+
+  @media (hover:hover) and (pointer:fine){
+    body.motion-on .pcard:hover,
+    body.motion-on .collectible-card:hover{
+      translate:0 -7px;scale:1.012;
+      box-shadow:0 18px 34px rgba(40,34,24,.18),0 4px 10px rgba(40,34,24,.09);
+    }
+    body.motion-on .vcard:hover{scale:1.008}
+  }
+
+  body.motion-on .vplay{animation:play-breathe 2.7s ease-in-out infinite}
+  body.motion-on .vcard.playing .vplay{animation:none}
+  body.motion-on .vcard.preview-loading .vseek{
+    background:linear-gradient(90deg,transparent,rgba(22,22,22,.12),transparent);
+    background-size:200% 100%;animation:loading-sweep 1.15s linear infinite;
+  }
+  @keyframes play-breathe{
+    0%,100%{box-shadow:0 2px 10px rgba(0,0,0,.18);scale:1}
+    50%{box-shadow:0 4px 18px rgba(0,0,0,.25);scale:1.055}
+  }
+  @keyframes loading-sweep{to{background-position:-200% 0}}
+
+  @media (max-width:420px){
+    .motion-rail{right:5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .motion-rail{display:none!important}
+  }
+
+
+
+  /* ===== FORMAL MOTION SYSTEM V2 — interaction layer ===== */
+  img{height:auto}
+  .motion-progress{
+    position:fixed;left:0;right:0;top:49px;height:2px;z-index:100;
+    pointer-events:none;background:transparent;
+  }
+  .motion-progress i{
+    display:block;width:100%;height:100%;background:var(--ink);
+    transform:scaleX(var(--page-progress-scale,0));transform-origin:left center;
+    transition:none;will-change:transform;
+  }
+  body:not(.motion-on) .motion-progress{opacity:0}
+
+  .motion-cursor{
+    position:fixed;left:0;top:0;z-index:140;pointer-events:none;opacity:0;
+    width:26px;height:26px;border:1px solid rgba(22,22,22,.3);border-radius:50%;
+    display:grid;place-items:center;background:rgba(250,248,242,.88);
+    -webkit-backdrop-filter:none;backdrop-filter:none;will-change:transform;
+    transform:translate3d(-100px,-100px,0);transition:opacity .22s ease;
+  }
+  .motion-cursor span{font-family:var(--tw);font-size:12px;line-height:1;translate:0 1px}
+  body:not(.motion-on) .motion-cursor{display:none}
+
+  /* Continuous fixed-background repainting is intentionally disabled in V2. */
+  body.motion-on::before{animation:none}
+  body.motion-on header{
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    background:rgba(250,248,242,.97);
+  }
+
+  body.motion-on .fade{
+    filter:none;
+    transition:opacity .72s cubic-bezier(.2,.75,.25,1),
+               translate .82s cubic-bezier(.2,.75,.25,1);
+  }
+  body.motion-on .fade.in{filter:none}
+  @keyframes paper-focus{
+    from{opacity:0;scale:.97}
+    to{opacity:1;scale:1}
+  }
+  @keyframes play-breathe{
+    0%,100%{scale:1;opacity:1}
+    50%{scale:1.045;opacity:.9}
+  }
+  body.motion-on .vplay{animation-play-state:paused}
+  body.motion-on .vcard.motion-visible .vplay{animation-play-state:running}
+  body.motion-on .vcard.playing .vplay{animation:none}
+
+  body.motion-on nav a .en{position:relative}
+  body.motion-on nav a .en::after{
+    content:"";position:absolute;left:50%;right:50%;bottom:1px;height:1px;
+    background:var(--ink);transition:left .35s ease,right .35s ease;
+  }
+  body.motion-on nav a.motion-active .en::after{left:0;right:.14em}
+  body.motion-on nav a.motion-active .cn{color:var(--ink)}
+
+  body.motion-on .board .ph,
+  body.motion-on .board .star,
+  body.motion-on .sig-title{
+    translate:var(--px,0px) calc(var(--py,0px) + var(--cy,0px));
+  }
+
+  body.motion-on .pcard::after,
+  body.motion-on .collectible-card::after,
+  body.motion-on .vcard::after{
+    content:"";position:absolute;z-index:5;pointer-events:none;opacity:0;
+    background:linear-gradient(112deg,transparent 25%,rgba(255,255,255,.42) 48%,transparent 70%);
+    background-size:260% 100%;background-position:130% 0;
+    transition:opacity .25s ease,background-position .85s cubic-bezier(.2,.7,.25,1);
+  }
+  body.motion-on .pcard::after{inset:5px 5px 18px}
+  body.motion-on .collectible-card::after{inset:7px 7px 23px}
+  body.motion-on .vcard::after{inset:6px 6px 35px}
+  @media (hover:hover) and (pointer:fine){
+    body.motion-on .pcard:hover::after,
+    body.motion-on .collectible-card:hover::after,
+    body.motion-on .vcard:hover::after{opacity:.7;background-position:-65% 0}
+  }
+
+  body.motion-on .pcard.motion-tap,
+  body.motion-on .collectible-card.motion-tap{filter:brightness(.96);scale:.988}
+  body.motion-on .pcard .cap,
+  body.motion-on .collectible-card figcaption{
+    transition:letter-spacing .35s ease,color .35s ease;
+  }
+  body.motion-on .pcard:hover .cap,
+  body.motion-on .collectible-card:hover figcaption{letter-spacing:.16em;color:var(--ink)}
+
+  body.motion-on .vcard.playing{
+    box-shadow:0 18px 38px rgba(40,34,24,.2),0 4px 10px rgba(40,34,24,.11);
+  }
+  body.motion-on .vcard.playing .vmeta{color:var(--ink)}
+
+  body.motion-on .g-note{position:relative;padding-top:12px}
+  body.motion-on .g-note::before{
+    content:"";position:absolute;top:0;right:0;width:0;height:1px;background:var(--ink);
+    transition:width .9s cubic-bezier(.2,.75,.25,1) .12s;
+  }
+  body.motion-on .g-note.in::before{width:42%}
+
+
+  @media (hover:none),(pointer:coarse){.motion-cursor{display:none!important}}
+  @media (prefers-reduced-motion:reduce){.motion-progress,.motion-cursor{display:none!important}}
+
 </style>
+<link rel="preload" as="image" href="assets/web/street.webp" type="image/webp" fetchpriority="high">
 </head>
-<body>
+<body class="motion-on">
+<div class="motion-progress" aria-hidden="true"><i></i></div>
+<div class="motion-cursor" aria-hidden="true"><span>*</span></div>
+<div class="motion-rail" aria-hidden="true">
+  <span data-step="0" class="active">01</span>
+  <span data-step="1">02</span>
+  <span data-step="2">03</span>
+  <span data-step="3">04</span>
+</div>
 
 <header>
   <div class="bar">
@@ -329,13 +593,13 @@
   <section id="home">
     <div class="board">
       <span class="star st2" aria-hidden="true">*</span>
-      <figure class="ph ph-chalk tape shadow"><img src="assets/chalk.jpg" alt="石板上的粉笔字：世界和平"></figure>
-      <figure class="ph ph-dog polaroid shadow float2"><img src="assets/dog.jpg" alt="探出车窗的小狗"></figure>
-      <figure class="ph ph-eiffel shadow"><img src="assets/eiffel.jpg" alt="夜色中的埃菲尔铁塔"></figure>
-      <figure class="ph ph-sea shadow"><img src="assets/sea.jpg" alt="海浪与灯塔"></figure>
-      <figure class="ph ph-street shadow float1"><img src="assets/street.png" alt="街头涂鸦与帆布鞋"></figure>
-      <figure class="ph ph-colosseum shadow"><img src="assets/colosseum.jpg" alt="夜晚的罗马斗兽场"></figure>
-      <figure class="ph ph-cortis shadow"><img src="assets/cortis.jpg" alt="CORTIS 应援毛巾"></figure>
+      <figure class="ph ph-chalk tape shadow"><img src="assets/web/chalk.webp" alt="石板上的粉笔字：世界和平" decoding="async" width="960" height="540"></figure>
+      <figure class="ph ph-dog polaroid shadow float2"><img src="assets/web/dog.webp" alt="探出车窗的小狗" decoding="async" width="960" height="960"></figure>
+      <figure class="ph ph-eiffel shadow"><img src="assets/web/eiffel.webp" alt="夜色中的埃菲尔铁塔" decoding="async" width="960" height="1280"></figure>
+      <figure class="ph ph-sea shadow"><img src="assets/web/sea.webp" alt="海浪与灯塔" decoding="async" width="960" height="1280"></figure>
+      <figure class="ph ph-street shadow float1"><img src="assets/web/street.webp" alt="街头涂鸦与帆布鞋" decoding="async" fetchpriority="high" width="1080" height="1440"></figure>
+      <figure class="ph ph-colosseum shadow"><img src="assets/web/colosseum.webp" alt="夜晚的罗马斗兽场" decoding="async" width="960" height="720"></figure>
+      <figure class="ph ph-cortis shadow"><img src="assets/web/cortis.webp" alt="CORTIS 应援毛巾" decoding="async" width="808" height="170"></figure>
       <span class="star st1" aria-hidden="true">*</span>
       <span class="star st3" aria-hidden="true">*</span>
       <span class="star st4" aria-hidden="true">*</span>
@@ -353,20 +617,20 @@
         <span class="cn">AI视觉设计</span>
       </div>
       <div class="thumbs one">
-        <figure class="pcard" style="transform:rotate(1deg)"><img src="assets/poster-01.jpg" alt="CORTIS 橙色文字排版海报"><figcaption class="cap">poster_01 *</figcaption></figure>
+        <figure class="pcard" style="transform:rotate(1deg)"><img src="assets/web/poster-01.webp" alt="CORTIS 橙色文字排版海报" loading="lazy" decoding="async" width="836" height="1255"><figcaption class="cap">poster_01 *</figcaption></figure>
       </div>
     </div>
 
     <div class="g-note fade">* SELECTED POSTERS &mdash; 2026</div>
 
     <div class="g-row fade">
-      <figure class="pcard g1"><img src="assets/poster-02.png" alt="黑白撕页杂志封面海报"><figcaption class="cap">poster_02 *</figcaption></figure>
-      <figure class="pcard g2"><img src="assets/poster-03.jpg" alt="蓝底塑料袋大脑海报"><figcaption class="cap">poster_03 *</figcaption></figure>
+      <figure class="pcard g1"><img src="assets/web/poster-02.webp" alt="黑白撕页杂志封面海报" loading="lazy" decoding="async" width="928" height="1232"><figcaption class="cap">poster_02 *</figcaption></figure>
+      <figure class="pcard g2"><img src="assets/web/poster-03.webp" alt="蓝底塑料袋大脑海报" loading="lazy" decoding="async" width="1200" height="1601"><figcaption class="cap">poster_03 *</figcaption></figure>
     </div>
 
     <div class="g-row fade">
-      <figure class="pcard g3"><img src="assets/poster-04.jpg" alt="暗红色炭笔人影海报"><figcaption class="cap">poster_04 *</figcaption></figure>
-      <figure class="pcard g4"><img src="assets/poster-05.jpg" alt="手绘小狗插画"><figcaption class="cap">poster_05 *</figcaption></figure>
+      <figure class="pcard g3"><img src="assets/web/poster-04.webp" alt="暗红色炭笔人影海报" loading="lazy" decoding="async" width="1200" height="1800"><figcaption class="cap">poster_04 *</figcaption></figure>
+      <figure class="pcard g4"><img src="assets/web/poster-05.webp" alt="手绘小狗插画" loading="lazy" decoding="async" width="836" height="1255"><figcaption class="cap">poster_05 *</figcaption></figure>
     </div>
 
     <div class="divider fade">
@@ -382,23 +646,44 @@
       </div>
       <div class="video-stack">
         <figure class="vcard v-top" role="button" tabindex="0" aria-label="播放或暂停视频 1" aria-pressed="false">
-          <video preload="metadata" playsinline src="videos/video-01.mp4"></video>
+          <video preload="none" playsinline data-src="videos/video-01.mp4"></video>
           <span class="vplay" aria-hidden="true"></span>
           <input class="vseek" type="range" min="0" max="100" step="0.1" value="0" aria-label="视频 1 播放进度">
           <figcaption class="vmeta"><span>FILM_01 · 801 RAW</span><span class="vstate">CLICK TO PLAY</span></figcaption>
         </figure>
         <figure class="vcard v-mid" role="button" tabindex="0" aria-label="播放或暂停视频 2" aria-pressed="false">
-          <video preload="metadata" playsinline src="videos/video-02.mp4"></video>
+          <video preload="none" playsinline data-src="videos/video-02.mp4"></video>
           <span class="vplay" aria-hidden="true"></span>
           <input class="vseek" type="range" min="0" max="100" step="0.1" value="0" aria-label="视频 2 播放进度">
           <figcaption class="vmeta"><span>FILM_02</span><span class="vstate">CLICK TO PLAY</span></figcaption>
         </figure>
         <figure class="vcard v-bottom" role="button" tabindex="0" aria-label="播放或暂停视频 3" aria-pressed="false">
-          <video preload="metadata" playsinline src="videos/video-03.mp4"></video>
+          <video preload="none" playsinline data-src="videos/video-03.mp4"></video>
           <span class="vplay" aria-hidden="true"></span>
           <input class="vseek" type="range" min="0" max="100" step="0.1" value="0" aria-label="视频 3 播放进度">
           <figcaption class="vmeta"><span>FILM_03 · NEW CUT</span><span class="vstate">CLICK TO PLAY</span></figcaption>
         </figure>
+      </div>
+    </div>
+
+    <div class="work-row collectible-work fade">
+      <div class="work-head">
+        <span class="idx">W_03</span>
+        <h2>AI<br>COLLECTIBLES</h2>
+        <span class="cn">AI手办</span>
+      </div>
+      <div class="collectible-stage">
+        <span class="collectible-note">* CHARACTER STUDIES / 2026</span>
+        <span class="collectible-mark" aria-hidden="true">*</span>
+        <figure class="collectible-card collectible-main">
+          <img src="assets/web/ai-collectible-01.webp" alt="黑色夹克造型的 AI 手办与唱片背景" loading="lazy" decoding="async" width="1000" height="1333">
+          <figcaption><span>FIGURE_01 · NIGHT PLAYBACK</span><span>AI OBJECT</span></figcaption>
+        </figure>
+        <figure class="collectible-card collectible-secondary">
+          <img src="assets/web/ai-collectible-02.webp" alt="灰色西装造型的 AI 手办陈列" loading="lazy" decoding="async" width="1000" height="1333">
+          <figcaption><span>FIGURE_02 · GREY ROOM</span><span>AI OBJECT</span></figcaption>
+        </figure>
+        <span class="collectible-sidecopy" aria-hidden="true">DESIGNED · GENERATED · COLLECTED</span>
       </div>
     </div>
   </section>
@@ -409,7 +694,7 @@
   <section id="about">
     <div class="about-card fade">
       <div class="about-top">
-        <div class="idphoto"><img src="assets/about-me.jpg" alt="坐在长椅上的我"></div>
+        <div class="idphoto"><img src="assets/web/about-me.webp" alt="坐在长椅上的我" loading="lazy" decoding="async" width="640" height="853"></div>
         <div class="about-intro">
           <h2>ABOUT ME</h2>
           <span class="cn">关于我</span>
@@ -466,6 +751,13 @@
   // 视频卡片：点击或键盘播放 / 暂停，同时只播放一个视频
   (function(){
     var cards=Array.prototype.slice.call(document.querySelectorAll('.vcard'));
+    function ensureLoaded(video){
+      if(!video.getAttribute('src')){
+        video.setAttribute('src',video.getAttribute('data-src'));
+        video.preload='metadata';
+        video.load();
+      }
+    }
     function sync(card,playing){
       card.classList.toggle('playing',playing);
       card.setAttribute('aria-pressed',playing?'true':'false');
@@ -485,6 +777,7 @@
       if(!video) return;
       if(video.paused){
         pauseOthers(card);
+        ensureLoaded(video);
         var started=video.play();
         if(started&&started.catch) started.catch(function(){ sync(card,false); });
       }else{
@@ -504,6 +797,11 @@
         if(event.key==='Enter'||event.key===' '){ event.preventDefault(); toggle(card); }
       });
       video.addEventListener('play',function(){ sync(card,true); });
+      video.addEventListener('waiting',function(){
+        var state=card.querySelector('.vstate');
+        if(state) state.textContent='LOADING…';
+      });
+      video.addEventListener('canplay',function(){ if(video.paused) sync(card,false); });
       video.addEventListener('pause',function(){ sync(card,false); });
       video.addEventListener('timeupdate',updateSeek);
       video.addEventListener('loadedmetadata',updateSeek);
@@ -518,7 +816,170 @@
         updateSeek();
       });
     });
+    if('IntersectionObserver' in window){
+      var loader=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            var nearbyVideo=entry.target.querySelector('video');if('requestIdleCallback' in window){requestIdleCallback(function(){ensureLoaded(nearbyVideo);},{timeout:700});}else{window.setTimeout(function(){ensureLoaded(nearbyVideo);},60);}
+            loader.unobserve(entry.target);
+          }
+        });
+      },{rootMargin:'180px 0px'});
+      cards.forEach(function(card){ loader.observe(card); });
+    }
   })();
 </script>
+
+<script>
+  // Formal motion system V2.
+  (function(){
+    var body=document.body;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ body.classList.remove('motion-on'); return; }
+
+    var layers=Array.prototype.slice.call(document.querySelectorAll('.board .ph,.board .star,.sig-title'));
+    var ranges=[8,-10,12,-7,5,-12,9,5,-6,7,10,6];
+    var divider=document.querySelector('.divider .word');
+    var railItems=Array.prototype.slice.call(document.querySelectorAll('.motion-rail span'));
+    var sections=[
+      document.querySelector('#works .work-row'),
+      document.querySelector('.video-work'),
+      document.querySelector('.collectible-work'),
+      document.querySelector('#about')
+    ];
+    var ticking=false;
+
+    function clamp(n,min,max){ return Math.max(min,Math.min(max,n)); }
+    function render(){
+      ticking=false;
+      var enabled=body.classList.contains('motion-on');
+      if(enabled){
+        var board=document.querySelector('.board');
+        var rect=board.getBoundingClientRect();
+        var ratio=clamp((window.innerHeight*.48-(rect.top+rect.height*.5))/window.innerHeight,-1,1);
+        layers.forEach(function(el,index){ el.style.setProperty('--py',(ratio*(ranges[index]||7)).toFixed(2)+'px'); });
+        if(divider){
+          var dr=divider.getBoundingClientRect();
+          var dx=clamp((window.innerHeight*.5-dr.top)*.035,-15,15);
+          divider.style.setProperty('--dx',dx.toFixed(2)+'px');
+        }
+      }else{
+        layers.forEach(function(el){ el.style.setProperty('--py','0px'); });
+        if(divider) divider.style.setProperty('--dx','0px');
+      }
+
+      var target=window.innerHeight*.42,active=0,best=Infinity;
+      sections.forEach(function(section,index){
+        if(!section) return;
+        var distance=Math.abs(section.getBoundingClientRect().top-target);
+        if(distance<best){best=distance;active=index;}
+      });
+      railItems.forEach(function(item,index){item.classList.toggle('active',index===active);});
+    }
+    function requestRender(){ if(!ticking){ticking=true;requestAnimationFrame(render);} }
+
+    window.addEventListener('scroll',requestRender,{passive:true});
+    window.addEventListener('resize',requestRender,{passive:true});
+
+    document.querySelectorAll('.vcard video').forEach(function(video){
+      var card=video.closest('.vcard');
+      video.addEventListener('waiting',function(){card.classList.add('preview-loading');});
+      video.addEventListener('canplay',function(){card.classList.remove('preview-loading');});
+      video.addEventListener('playing',function(){card.classList.remove('preview-loading');});
+    });
+    render();
+  })();
+</script>
+
+
+<script>
+  // Formal V2 interaction layer.
+  (function(){
+    var body=document.body;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce) return;
+    var progress=document.querySelector('.motion-progress');
+    var cursor=document.querySelector('.motion-cursor');
+    var board=document.querySelector('.board');
+    var layers=Array.prototype.slice.call(document.querySelectorAll('.board .ph,.board .star,.sig-title'));
+    var navLinks=Array.prototype.slice.call(document.querySelectorAll('nav a'));
+    var navSections=[document.querySelector('#home'),document.querySelector('#works'),document.querySelector('#about')];
+    var targetX=-100,targetY=-100,currentX=-100,currentY=-100,cursorFrame=0;
+    var pointerFrame=0,pointerX=0,pointerY=0;
+    var scrollFrame=0;
+
+    function motionEnabled(){return body.classList.contains('motion-on');}
+    function animateCursor(){
+      currentX+=(targetX-currentX)*.18;currentY+=(targetY-currentY)*.18;
+      cursor.style.transform='translate3d('+(currentX-13).toFixed(1)+'px,'+(currentY-13).toFixed(1)+'px,0)';
+      if(Math.abs(targetX-currentX)>.15||Math.abs(targetY-currentY)>.15){cursorFrame=requestAnimationFrame(animateCursor);}
+      else{cursorFrame=0;}
+    }
+    window.addEventListener('pointermove',function(event){
+      if(!motionEnabled()||event.pointerType==='touch') return;
+      targetX=event.clientX;targetY=event.clientY;cursor.style.opacity='1';
+      if(!cursorFrame) cursorFrame=requestAnimationFrame(animateCursor);
+    },{passive:true});
+    document.documentElement.addEventListener('mouseleave',function(){cursor.style.opacity='0';});
+
+    if(board){
+      function renderBoardPointer(){
+        pointerFrame=0;
+        var rect=board.getBoundingClientRect();
+        var nx=(pointerX-rect.left)/rect.width-.5;
+        var ny=(pointerY-rect.top)/rect.height-.5;
+        layers.forEach(function(layer,index){
+          var depth=2.5+(index%4)*1.15;
+          layer.style.setProperty('--px',(nx*depth).toFixed(2)+'px');
+          layer.style.setProperty('--cy',(ny*depth*.65).toFixed(2)+'px');
+        });
+      }
+      board.addEventListener('pointermove',function(event){
+        if(!motionEnabled()||event.pointerType==='touch') return;
+        pointerX=event.clientX;pointerY=event.clientY;
+        if(!pointerFrame) pointerFrame=requestAnimationFrame(renderBoardPointer);
+      },{passive:true});
+      board.addEventListener('pointerleave',function(){
+        layers.forEach(function(layer){layer.style.setProperty('--px','0px');layer.style.setProperty('--cy','0px');});
+      });
+    }
+
+    function updateScrollUI(){
+      scrollFrame=0;
+      var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+      progress.style.setProperty('--page-progress-scale',Math.min(1,window.scrollY/max).toFixed(4));
+      var target=window.innerHeight*.36,active=0,best=Infinity;
+      navSections.forEach(function(section,index){
+        if(!section) return;
+        var rect=section.getBoundingClientRect();
+        var distance=Math.abs(rect.top-target);
+        if(rect.top<=target&&rect.bottom>=target){distance=0;}
+        if(distance<best){best=distance;active=index;}
+      });
+      navLinks.forEach(function(link,index){link.classList.toggle('motion-active',index===active);});
+    }
+    function requestScrollUI(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScrollUI);}
+    window.addEventListener('scroll',requestScrollUI,{passive:true});
+    window.addEventListener('resize',requestScrollUI,{passive:true});
+
+    document.querySelectorAll('.pcard,.collectible-card').forEach(function(card){
+      card.addEventListener('pointerdown',function(){
+        if(!motionEnabled()) return;
+        card.classList.add('motion-tap');
+        window.setTimeout(function(){card.classList.remove('motion-tap');},180);
+      });
+    });
+    if('IntersectionObserver' in window){
+      var videoMotionObserver=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          entry.target.classList.toggle('motion-visible',entry.isIntersecting);
+        });
+      },{rootMargin:'120px 0px'});
+      document.querySelectorAll('.vcard').forEach(function(card){videoMotionObserver.observe(card);});
+    }
+    updateScrollUI();
+  })();
+</script>
+
 </body>
 </html>
